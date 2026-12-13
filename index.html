@@ -74,6 +74,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 90px;text-align:center;ba
 <script src="config.js"></script>
 <script>
 const CFG=window.BMM||{};
+let admErr=false;
 let sb=null,sess=null,isAdm=false,P=[],AP=[],cats=[],styles=[],CATS=[],STYS=[],loaded=false,loadErr='',msg=null,busy=false;
 let rec=null,rcl=null,ST={},cs='Inicio',gdr=null,gdf=[],dr=null,GP=[],gerr=false,curG=null,ge=null,gdv=null,co='cart',cof=null,ock=null,osig=null,odone=null,OR=null,oerr=false,oload=false,osel=null,oq='',ost='activos',ctd=null,cts='form',ct0=0,ctoken='',rv0=0;
 const EMPTY='<p class="mut">Pronto vas a ver acá las piezas de Mariel.</p>';
@@ -116,7 +117,7 @@ const pub=path=>sb.storage.from('product-images').getPublicUrl(path).data.public
 function prev(i,id){$('#'+id).innerHTML=[...i.files].map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')}
 function fail(e){const m=(e&&e.message)||String(e),c=e&&e.code;msg={e:1,m:c==='42501'||/row-level security|permission denied|not authorized/i.test(m)?'No tenés permiso para esa operación. Iniciá sesión como administradora.':c==='23505'?'Ya existe un registro con ese nombre o código.':c==='23503'?'No se puede eliminar: tiene datos asociados (por ejemplo, pedidos). Conviene archivarlo.':c==='23514'?'Hay un dato no válido (por ejemplo, un precio o un stock negativo).':'Ocurrió un error: '+m};render()}
 const ok=m=>{msg={m};render()};
-function mk(){if(!window.supabase||!CFG.url||!CFG.key){loadErr='Falta configurar la conexión con Supabase (config.js).';return}sb=supabase.createClient(CFG.url,CFG.key,{auth:{detectSessionInUrl:false}});rcl=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'bmm-recovery'}})}
+function mk(){if(!window.supabase||!CFG.url||!CFG.key){loadErr='Falta configurar la conexión con Supabase (config.js).';return}sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'bmm-admin-memory'}});rcl=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'bmm-recovery'}})}
 async function load(){try{
  const [c,s2,p,t,g]=await Promise.all([sb.from('categories').select('*').order('sort_order').order('name'),sb.from('styles').select('*').order('sort_order').order('name'),sb.from('products').select('*,product_images(id,path,position,is_main,created_at)').order('created_at',{ascending:false}),sb.from('store_settings').select('key,value'),sb.from('gallery_posts').select('*,gallery_images(id,path,position,is_main,is_legacy,created_at)').order('sort_order').order('created_at',{ascending:false})]);
  const er=c.error||s2.error||p.error;if(er)throw er;if(!t.error&&t.data)ST=Object.fromEntries(t.data.map(r=>[r.key,r.value]));gerr=!!g.error;GP=gerr||!g.data?[]:g.data.map((r,i)=>({id:i+1,uid:r.id,title:r.title,desc:r.description,pub:r.is_published,created:r.created_at,imgs:(r.gallery_images||[]).sort((a,b)=>a.position-b.position||(a.created_at>b.created_at?1:-1))}));
@@ -126,12 +127,12 @@ async function load(){try{
  for(const k in FOTOS)delete FOTOS[k];AP.forEach(p=>{FOTOS[p.cod]=[...p.imgs].sort((a,b)=>b.is_main-a.is_main).map(i=>pub(i.path))});loadErr=''
  }catch(e){loadErr='No se pudo cargar el catálogo. Revisá tu conexión e intentá de nuevo.'}
  loaded=true;render()}
-async function checkAdm(){isAdm=false;if(sess){const r=await sb.from('admins').select('user_id').eq('user_id',sess.user.id).maybeSingle();isAdm=!!r.data}}
+async function checkAdm(){isAdm=false;admErr=false;if(!sess)return;try{const r=await sb.from('admins').select('user_id').eq('user_id',sess.user.id).maybeSingle();if(r.error){admErr=true;return}isAdm=!!r.data}catch(e){admErr=true}}
 async function init(){mk();if(!sb){loaded=true;return render()}const r=await sb.auth.getSession();sess=r.data.session;await checkAdm();await load()}
-async function login(ev){ev.preventDefault();if(busy)return;const f=new FormData(ev.target);busy=true;const r=await sb.auth.signInWithPassword({email:f.get('e').trim(),password:f.get('p')});busy=false;
- if(r.error){msg={e:1,m:/invalid/i.test(r.error.message)?'Correo o contraseña incorrectos.':'No se pudo iniciar sesión: '+r.error.message};return render()}
- sess=r.data.session;await checkAdm();msg=isAdm?{m:'Sesión iniciada.'}:{e:1,m:'Esta cuenta no tiene permisos de administración.'};await load()}
-async function logout(){await sb.auth.signOut();sess=null;isAdm=false;msg=null;ed=null;await load()}
+async function login(ev){ev.preventDefault();if(busy)return;const f=new FormData(ev.target);busy=true;try{const r=await sb.auth.signInWithPassword({email:f.get('e').trim(),password:f.get('p')});
+ if(r.error){msg={e:1,m:/invalid/i.test(r.error.message)?'Correo o contraseña incorrectos.':'No se pudo iniciar sesión. Revisá tu conexión e intentá nuevamente.'};return render()}
+ sess=r.data.session;await checkAdm();msg=isAdm?{m:'Sesión iniciada.'}:null;await load()}catch(e){msg={e:1,m:'No se pudo iniciar sesión. Revisá tu conexión e intentá nuevamente.'}}finally{busy=false;render()}}
+async function logout(){if(busy)return;busy=true;try{const r=await sb.auth.signOut();if(r.error){msg={e:1,m:'No se pudo cerrar la sesión. Intentá nuevamente o cerrá esta pestaña.'};return}}catch(e){msg={e:1,m:'No se pudo cerrar la sesión. Intentá nuevamente o cerrá esta pestaña.'};return}finally{busy=false;render()}sess=null;isAdm=false;admErr=false;msg=null;ed=null;OR=null;osel=null;oerr=false;await load()}
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise((res,rej)=>c.toBlob(x=>x?res(x):rej({message:'No se pudo procesar la imagen '+f.name}),'image/jpeg',.88))}
 async function upl(uid,files){const p=AP.find(x=>x.uid===uid);let pos=p&&p.imgs.length?Math.max(...p.imgs.map(i=>i.position))+1:0;
  for(const f of files){const b=await shrink(f),path=`products/${uid}/${crypto.randomUUID()}.jpg`;
@@ -280,7 +281,7 @@ async function recSet(ev){ev.preventDefault();if(busy||!rec)return;const f=new F
 const V={
 admin:()=>{if(!sb)return`<div class="w sec"><h2>Panel de administración</h2><div class="note">Falta configurar la conexión con Supabase (config.js).</div></div>`;
 if(!sess)return rec?recView():loginView();
-if(!isAdm)return`<div class="w sec" style="max-width:520px"><h2>Acceso administradora</h2>${mh()}<div class="note">Esta cuenta no tiene permisos de administración.</div><button class="btn alt" onclick="logout()">Cerrar sesión</button></div>`;
+if(!isAdm)return`<div class="w sec" style="max-width:520px"><h2>Acceso administradora</h2>${mh()}<div class="note">${admErr?'No se pudieron verificar los permisos de administración. Cerrá sesión e intentá nuevamente. Si el problema continúa, revisá la conexión y las extensiones del navegador.':'Esta cuenta no tiene permisos de administración.'}</div><button class="btn alt" onclick="logout()">Cerrar sesión</button></div>`;
 return V.admin0()},
 inicio:()=>{const items=P.filter(p=>p.st2==='Disponible'&&p.st>0).slice(0,4);
 return heroH(ST.portada||{},imgU('portada','imagen'))+featH(ST.destacados||{},items)+(styles.length?`<section class="sec" style="background:var(--sur)"><div class="w"><h2>Colecciones por estilo</h2><div class="cols">${styles.map(s=>`<button class="col" onclick="F.sty='${s}';go('tienda')">${s}</button>`).join('')}</div></div></section>`:'')+(gpub().length?`<section class="sec"><div class="w"><h2>Trabajos realizados</h2><p class="mut">Una muestra de lo que se puede crear para vos.</p><br><div class="grid">${gpub().slice(0,4).map(postCard).join('')}</div><br><button class="btn alt" onclick="go('galeria')">Ver toda la galería</button></div></section>`:'')+aboutH(ST.sobre||{},imgU('sobre','imagen'))},
