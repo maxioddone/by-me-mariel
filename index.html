@@ -4,7 +4,7 @@
 <title>By Me Mariel · Porcelana pintada a mano</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eadcf5;--sur:#faf0f6;--rose:#f3d4e5;--sage:#d8c0ed;--gold:#8060a7;--ink:#493950;--mut:#64536f;--line:#c9b0dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#eadcf5;--sur:#faf0f6;--rose:#f3d4e5;--sage:#d8c0ed;--gold:#8060a7;--ink:#493950;--mut:#64536f;--line:#c9b0dc;--button:var(--ink);--button-text:var(--bg);--header-bg:var(--rose);--header-text:var(--ink);--header-active:var(--rose);--footer-bg:var(--rose);--footer-text:var(--ink);--footer-muted:var(--mut);--wa-bg:#493950;--wa-text:#fcf8fd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif}
@@ -13,14 +13,14 @@ h1{font-size:clamp(2.6rem,8vw,5rem)}h2{font-size:clamp(1.9rem,4.5vw,2.8rem);marg
 a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .w{max-width:1100px;margin:0 auto;padding:0 20px}.sec{padding:72px 0}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--rose) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--header-bg) 92%,transparent);color:var(--header-text);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:16px;height:60px}
 .logo{font:italic 500 1.5rem 'Cormorant Garamond',serif;background:none;border:0;padding:0;margin-right:auto}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav button,.cartb{background:none;border:0;padding:6px 10px;border-radius:99px;font-size:.92rem}
-nav button:hover,nav button.on{background:var(--rose)}
+nav button:hover,nav button.on{background:var(--header-active)}
 .cartb{border:1px solid var(--line)}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;padding:12px 26px;border-radius:99px;text-decoration:none;font-weight:400}
+.btn{display:inline-block;background:var(--button);color:var(--button-text);border:0;padding:12px 26px;border-radius:99px;text-decoration:none;font-weight:400}
 .btn.alt{background:none;color:var(--ink);border:1px solid var(--gold)}.btn:disabled{opacity:.4;cursor:not-allowed}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:72vh}
 .hero p.lead{font:italic 1.5rem 'Cormorant Garamond',serif;color:var(--gold);margin:16px 0 28px}
@@ -32,7 +32,7 @@ nav button:hover,nav button.on{background:var(--rose)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;align-items:start}
 .card{background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;text-align:left;display:block;width:100%;box-shadow:0 3px 12px #49395012}
 .card h3,.card .mut,.card .price{padding:0 14px}.card h3{margin:12px 0 2px}.card .price{padding-bottom:14px}.card .ph,.card .ph.has{border-radius:0}.price{color:var(--gold);font-weight:500}.mut{color:var(--mut);font-size:.9rem}
-.sold{position:absolute;top:10px;right:10px;background:var(--ink);color:var(--bg);font-size:.75rem;padding:2px 10px;border-radius:99px}
+.sold{position:absolute;top:10px;right:10px;background:var(--button);color:var(--button-text);font-size:.75rem;padding:2px 10px;border-radius:99px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px}
 .col{border:1px solid var(--line);border-radius:10px;padding:22px 16px;background:var(--rose);text-align:center;font:italic 1.3rem 'Cormorant Garamond',serif}
 .col:hover{border-color:var(--gold)}
@@ -57,11 +57,16 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 .pv{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pv img{width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:var(--rose)}
 .lb{position:fixed;inset:0;z-index:20;background:#493950ec;display:grid;place-items:center;padding:20px}.lbs{max-width:100%;max-height:calc(100% - 30px);overflow:auto;display:grid;place-items:center}.lbs img{max-width:min(92vw,1000px);max-height:80vh;object-fit:contain;cursor:zoom-in;border-radius:8px}.lbs.z{place-items:start}.lbs.z img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
 .lbx,.lbn{position:absolute;background:#fcf8fd;color:#493950;border:0;border-radius:99px;width:42px;height:42px;font-size:1.5rem;line-height:1}.lbx{top:calc(14px + env(safe-area-inset-top,0px));right:16px}.lbn{top:50%}.lp{left:12px}.ln{right:12px}.lbh{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));color:#fcf8fd;font-size:.85rem;margin:0}
-.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#493950;color:#fcf8fd;border-radius:99px;padding:12px 20px;text-decoration:none;z-index:6;box-shadow:0 4px 14px #0003}
-footer{border-top:1px solid var(--line);padding:36px 0 90px;text-align:center;background:var(--rose)}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--wa-bg);color:var(--wa-text);border-radius:99px;padding:12px 20px;text-decoration:none;z-index:6;box-shadow:0 4px 14px #0003}
+footer{border-top:1px solid var(--line);padding:36px 0 90px;text-align:center;background:var(--footer-bg);color:var(--footer-text)}
+footer .mut{color:var(--footer-muted)}
 .hero-in{animation:in .9s ease both}@keyframes in{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.hero-in{animation:none}}
 @media(max-width:760px){.hero,.det,.about,form.f{grid-template-columns:1fr}.ph:not(.has){max-width:340px}header .w{flex-wrap:wrap;height:auto;padding:8px 20px}.sec{padding:48px 0}}
+
+.theme-editor{max-width:1080px}.theme-toolbar{display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin:20px 0 26px}.theme-toolbar>div{flex:1 1 320px;max-width:490px}.theme-toolbar label,.theme-preview-head label{display:block;font-size:.9rem;margin-bottom:4px}.theme-toolbar .theme-inherit{display:flex;align-items:center;gap:8px;flex:1;margin:0;padding:10px 0}.theme-inherit input{width:auto}.theme-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:12px 0 18px}.theme-color{background:var(--sur);border:1px solid var(--line);padding:10px 12px;border-radius:10px;min-width:0}.theme-color label{font-size:.85rem;display:block;margin-bottom:6px}.theme-color-row{display:flex;align-items:center;gap:10px}.theme-color-row input[type=color]{padding:2px;width:45px;height:39px;flex:none;cursor:pointer;border-radius:6px}.theme-color-row input[type=text]{font:400 14px/1.3 Jost,system-ui,sans-serif;padding:9px 10px;min-width:0}.theme-color-row input:disabled{opacity:.72;cursor:default}.theme-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 8px}.theme-preview-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:30px 0 12px}.theme-preview-head select{min-width:200px}#theme-warn{border:1px solid var(--gold)}#theme-warn[hidden]{display:none}
+.theme-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}.theme-controls,.theme-preview-panel{min-width:0}.theme-preview-panel{position:sticky;top:76px;scroll-margin-top:85px}.theme-preview-panel .theme-preview-head{margin-top:0;justify-content:flex-start;align-items:end}.theme-preview-panel .theme-preview-head h3{width:100%}.theme-preview-panel .theme-preview-head select{min-width:0}.theme-preview-panel #theme-warn{max-height:125px;overflow:auto;margin:8px 0}.theme-layout:not(.wide) .theme-colors{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.theme-layout:not(.wide) #theme-frame{height:min(600px,65vh)!important;min-height:400px}.theme-layout.wide{display:block}.theme-layout.wide .theme-preview-panel{position:static;margin-top:26px}.theme-layout.wide .theme-preview-head{justify-content:space-between}.theme-layout.wide .theme-preview-head h3{width:auto}
+@media(max-width:850px){.theme-layout{display:block}.theme-preview-panel{position:static;margin-top:24px}.theme-layout:not(.wide) #theme-frame{height:580px!important}.theme-preview-panel #theme-wide{display:none}}
 </style></head><body>
 <header><div class="w"><button class="logo" onclick="go('inicio')">By Me Mariel</button>
 <nav id="nav"></nav><button class="cartb" onclick="go('carrito')" id="cb">Carrito (0)</button></div></header>
@@ -86,7 +91,7 @@ const money=n=>'$'+n.toLocaleString('es-AR');
 const FOTOS={};
 const foto=(p,i=0)=>(FOTOS[p.cod]||[])[i];
 const bdg=p=>{const t=p.st2==='Trabajo realizado'?'Trabajo realizado':p.st2==='A pedido'?'A pedido':p.st<1?'Agotada':'';return t?`<span class="sold">${t}</span>`:''};
-const ph=(p,cls='',i=0)=>{const f=foto(p,i);return `<div class="ph ${cls}${f?' has':''}" style="background:${cols[p.id%6]}">${f?`<img src="${f}" alt="${p.n}">`:cup(['#d98fb0','#9273b5','#c9a0d8','#b48fc9'][p.id%4],p.cat)+'<span class="tag">Sin foto aún</span>'}${bdg(p)}</div>`};
+const ph=(p,cls='',i=0)=>{const f=foto(p,i);return `<div class="ph ${cls}${f?' has':''}" style="background:var(--placeholder,${cols[p.id%6]})">${f?`<img src="${f}" alt="${p.n}">`:cup(['#d98fb0','#9273b5','#c9a0d8','#b48fc9'][p.id%4],p.cat)+'<span class="tag">Sin foto aún</span>'}${bdg(p)}</div>`};
 let view='inicio',cart={},cur=null,F={q:'',cat:'',sort:'',sty:''},adm='Pedidos',gal='',pre='',gi=0,ed=null;
 const $=s=>document.querySelector(s);
 const go=(v,x)=>{msg=null;rec=null;dr=null;if(v!=='carrito'&&co==='done'){co='cart';odone=null}if(v==='contacto'&&view!=='contacto'){cts='form';ctd=null;ctoken='';ct0=Date.now()}view=v;if(v==='detalle'){cur=x;gi=0}if(v==='trabajo'){curG=x;gi=0}if(v==='encargo')pre=x||'';render();scrollTo(0,0)};
@@ -120,19 +125,19 @@ const ok=m=>{msg={m};render()};
 function mk(){if(!window.supabase||!CFG.url||!CFG.key){loadErr='Falta configurar la conexión con Supabase (config.js).';return}sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'bmm-admin-memory'}});rcl=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'bmm-recovery'}})}
 async function load(){try{
  const [c,s2,p,t,g]=await Promise.all([sb.from('categories').select('*').order('sort_order').order('name'),sb.from('styles').select('*').order('sort_order').order('name'),sb.from('products').select('*,product_images(id,path,position,is_main,created_at)').order('created_at',{ascending:false}),sb.from('store_settings').select('key,value'),sb.from('gallery_posts').select('*,gallery_images(id,path,position,is_main,is_legacy,created_at)').order('sort_order').order('created_at',{ascending:false})]);
- const er=c.error||s2.error||p.error;if(er)throw er;if(!t.error&&t.data)ST=Object.fromEntries(t.data.map(r=>[r.key,r.value]));gerr=!!g.error;GP=gerr||!g.data?[]:g.data.map((r,i)=>({id:i+1,uid:r.id,title:r.title,desc:r.description,pub:r.is_published,created:r.created_at,imgs:(r.gallery_images||[]).sort((a,b)=>a.position-b.position||(a.created_at>b.created_at?1:-1))}));
+ const er=c.error||s2.error||p.error;if(er)throw er;themeReady=!t.error&&Array.isArray(t.data);if(themeReady)ST=Object.fromEntries(t.data.map(r=>[r.key,r.value]));gerr=!!g.error;GP=gerr||!g.data?[]:g.data.map((r,i)=>({id:i+1,uid:r.id,title:r.title,desc:r.description,pub:r.is_published,created:r.created_at,imgs:(r.gallery_images||[]).sort((a,b)=>a.position-b.position||(a.created_at>b.created_at?1:-1))}));
  CATS=c.data;STYS=s2.data;const cn=Object.fromEntries(CATS.map(x=>[x.id,x.name])),sn=Object.fromEntries(STYS.map(x=>[x.id,x.name]));
  AP=p.data.map((r,i)=>({id:i+1,uid:r.id,cod:r.code,n:r.name,d:r.description,cat:cn[r.category_id]||'',est:sn[r.style_id]||'',cid:r.category_id||'',sid:r.style_id||'',pr:Number(r.price_ars),st:r.stock,dim:r.dimensions,per:r.allows_customization,st2:stMap[r.status],pub:r.is_published,arch:!!r.archived_at,imgs:(r.product_images||[]).sort((a,b)=>a.position-b.position||(a.created_at>b.created_at?1:-1))}));
  P=AP.filter(p=>p.pub&&!p.arch);cats=CATS.filter(x=>x.is_active).map(x=>x.name);styles=STYS.filter(x=>x.is_active).map(x=>x.name);
  for(const k in FOTOS)delete FOTOS[k];AP.forEach(p=>{FOTOS[p.cod]=[...p.imgs].sort((a,b)=>b.is_main-a.is_main).map(i=>pub(i.path))});loadErr=''
- }catch(e){loadErr='No se pudo cargar el catálogo. Revisá tu conexión e intentá de nuevo.'}
+ }catch(e){themeReady=false;loadErr='No se pudo cargar el catálogo. Revisá tu conexión e intentá de nuevo.'}
  loaded=true;render()}
 async function checkAdm(){isAdm=false;admErr=false;if(!sess)return;try{const r=await sb.from('admins').select('user_id').eq('user_id',sess.user.id).maybeSingle();if(r.error){admErr=true;return}isAdm=!!r.data}catch(e){admErr=true}}
 async function init(){mk();if(!sb){loaded=true;return render()}const r=await sb.auth.getSession();sess=r.data.session;await checkAdm();await load()}
 async function login(ev){ev.preventDefault();if(busy)return;const f=new FormData(ev.target);busy=true;try{const r=await sb.auth.signInWithPassword({email:f.get('e').trim(),password:f.get('p')});
  if(r.error){msg={e:1,m:/invalid/i.test(r.error.message)?'Correo o contraseña incorrectos.':'No se pudo iniciar sesión. Revisá tu conexión e intentá nuevamente.'};return render()}
  sess=r.data.session;await checkAdm();msg=isAdm?{m:'Sesión iniciada.'}:null;await load()}catch(e){msg={e:1,m:'No se pudo iniciar sesión. Revisá tu conexión e intentá nuevamente.'}}finally{busy=false;render()}}
-async function logout(){if(busy)return;busy=true;try{const r=await sb.auth.signOut();if(r.error){msg={e:1,m:'No se pudo cerrar la sesión. Intentá nuevamente o cerrá esta pestaña.'};return}}catch(e){msg={e:1,m:'No se pudo cerrar la sesión. Intentá nuevamente o cerrá esta pestaña.'};return}finally{busy=false;render()}sess=null;isAdm=false;admErr=false;msg=null;ed=null;OR=null;osel=null;oerr=false;await load()}
+async function logout(){if(busy)return;busy=true;try{const r=await sb.auth.signOut();if(r.error){msg={e:1,m:'No se pudo cerrar la sesión. Intentá nuevamente o cerrá esta pestaña.'};return}}catch(e){msg={e:1,m:'No se pudo cerrar la sesión. Intentá nuevamente o cerrá esta pestaña.'};return}finally{busy=false;render()}sess=null;isAdm=false;admErr=false;msg=null;ed=null;themeDraft=null;themeNotice='';themeTarget='global';themePreview='inicio';OR=null;osel=null;oerr=false;await load()}
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise((res,rej)=>c.toBlob(x=>x?res(x):rej({message:'No se pudo procesar la imagen '+f.name}),'image/jpeg',.88))}
 async function upl(uid,files){const p=AP.find(x=>x.uid===uid);let pos=p&&p.imgs.length?Math.max(...p.imgs.map(i=>i.position))+1:0;
  for(const f of files){const b=await shrink(f),path=`products/${uid}/${crypto.randomUUID()}.jpg`;
@@ -306,13 +311,13 @@ trabajo:()=>{const g=gpub().find(x=>x.id==curG);if(!g)return V.galeria();const l
  const th=l.length>1?`<div class="thumbs">${l.map((u,k)=>`<button class="th ${k===i?'on':''}" onclick="gi=${k};render()" aria-label="Ver foto ${k+1}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:'';
  return `<div class="w sec"><button class="chip" onclick="go('galeria')">‹ Volver a la galería</button><br><br><div class="det"><div>${main}${th}</div><div><h1 style="font-size:2.6rem">${esc(g.title)}</h1>${par(g.desc)}<br><button class="btn alt" onclick="goE(${g.id})">Quiero algo similar</button></div></div></div>`},
 sobre:()=>sobreH(ST.sobre||{},imgU('sobre','imagen')),
-admin0:()=>{const tabs=['Pedidos','Productos','Categorías','Encargos','Contenido'];const sts=['Pendiente de pago','Pagado','En preparación','Listo para entregar','Enviado','Entregado','Cancelado'];
+admin0:()=>{const tabs=['Pedidos','Productos','Categorías','Encargos','Contenido','Apariencia'];const sts=['Pendiente de pago','Pagado','En preparación','Listo para entregar','Enviado','Entregado','Cancelado'];
 const body={Pedidos:ordAdmin(),
 Productos:prodAdmin(),
 Categorías:catAdmin(),
 Encargos:`<p class="mut">Las solicitudes personalizadas aparecerán aquí con estado y presupuesto.</p><div class="note">Pendiente: base de datos para guardar solicitudes.</div>`,
-Contenido:contAdmin()}[adm];
-return`<div class="w sec"><h2>Panel de administración</h2>${mh()}<div style="text-align:right;margin-bottom:8px"><button class="chip" onclick="logout()">Cerrar sesión</button></div><div class="chips">${tabs.map(t=>`<button class="chip ${adm===t?'on':''}" onclick="adm='${t}';render()">${t}</button>`).join('')}</div>${body}</div>`}};
+Contenido:contAdmin(),Apariencia:adm==='Apariencia'?themeAdmin():''}[adm];
+return`<div class="w sec"><h2>Panel de administración</h2>${mh()}<div style="text-align:right;margin-bottom:8px"><button class="chip" onclick="logout()">Cerrar sesión</button></div><div class="chips">${tabs.map(t=>`<button class="chip ${adm===t?'on':''}" onclick="adm='${t}';msg=null;render()">${t}</button>`).join('')}</div>${body}</div>`}};
 function sr(){const s=$('#q').selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(s,s)}
 const ordersOn=()=>!!CFG.ordersEnabled;
 const PROV=['Ciudad Autónoma de Buenos Aires','Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
@@ -407,6 +412,144 @@ async function ordStatus(id){if(busy)return;const o=(OR||[]).find(x=>x.id===id);
  OR=null;await load();ok('Estado actualizado.')}
 async function ordNotes(id){if(busy)return;busy=true;const r=await sb.rpc('admin_set_order_notes',{p_order:id,p_notes:$('#oi').value});busy=false;if(r.error)return fail(r.error);OR=null;await load();ok('Observaciones guardadas.')}
 function sendWA(f){const d=Object.fromEntries(new FormData(f));open(wl(`Hola Mariel, quiero encargar una pieza personalizada.\nNombre: ${d.n}\nTipo: ${d.t} (x${d.c})\nTemática: ${d.s}\nColores: ${d.co}\nTexto: ${d.tx}\nFecha: ${d.f}\nCorreo: ${d.e}\nDetalle: ${d.d}`),'_blank')}
-function render(){const w=sb&&!loaded&&['inicio','tienda','galeria','detalle','sobre','trabajo'].includes(view);$('#app').innerHTML=(loadErr?`<div class="w"><div class="note">${loadErr}</div></div>`:'')+(w?'<div class="w sec"><p class="mut">Cargando…</p></div>':V[view]());nav();if(view==='contacto'&&CFG.contactEnabled&&CFG.turnstileSiteKey&&cts!=='sent')tsInit();if(view==='carrito'&&co==='review'&&ordersOn()&&CFG.turnstileSiteKey)tsInit()}
+// Apariencia: configuración pública, edición reservada a administradores por las RLS de store_settings.
+const THEME_PAGE_FIELDS=[
+ ['bg','Fondo de página'],['sur','Tarjetas y campos de formulario'],['rose','Secciones alternas y avisos'],
+ ['sage','Filtros seleccionados'],['gold','Precios y acentos'],['ink','Texto principal'],
+ ['mut','Texto secundario'],['line','Bordes y divisiones'],['button','Botón principal'],['button-text','Texto del botón principal']
+];
+const THEME_COMMON_FIELDS=[
+ ['header-bg','Fondo del menú superior'],['header-text','Texto del menú superior'],['header-active','Opción seleccionada del menú'],
+ ['footer-bg','Fondo del pie de página'],['footer-text','Texto del pie de página'],['footer-muted','Texto secundario del pie'],
+ ['wa-bg','Fondo de WhatsApp'],['wa-text','Texto de WhatsApp']
+];
+const THEME_DEFAULT={
+ bg:'#eadcf5',sur:'#faf0f6',rose:'#f3d4e5',sage:'#d8c0ed',gold:'#8060a7',ink:'#493950',mut:'#64536f',line:'#c9b0dc',
+ button:'#493950','button-text':'#eadcf5','header-bg':'#f3d4e5','header-text':'#493950','header-active':'#f3d4e5',
+ 'footer-bg':'#f3d4e5','footer-text':'#493950','footer-muted':'#64536f','wa-bg':'#493950','wa-text':'#fcf8fd'
+};
+const THEME_PAGES=[['inicio','Inicio'],['tienda','Tienda'],['detalle','Detalle de producto'],['galeria','Galería'],['trabajo','Detalle de trabajo'],['encargo','Encargos'],['sobre','Sobre Mariel'],['contacto','Contacto'],['carrito','Carrito y pedido']];
+const THEME_PARENT={detalle:'tienda',trabajo:'galeria'};
+const themeFields=THEME_PAGE_FIELDS.concat(THEME_COMMON_FIELDS);
+const themeColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():null;
+function themeClean(raw){
+ const obj=raw&&typeof raw==='object'?raw:{},g=obj.global&&typeof obj.global==='object'?obj.global:{};
+ const global=Object.fromEntries(themeFields.map(([k])=>[k,themeColor(g[k])||THEME_DEFAULT[k]]));
+ const pages={};for(const [p] of THEME_PAGES){const v=obj.pages&&obj.pages[p];if(v&&typeof v==='object'&&!Array.isArray(v)){
+  const patch={};for(const [k] of THEME_PAGE_FIELDS){const c=themeColor(v[k]);if(c)patch[k]=c}
+  if(Object.keys(patch).length)pages[p]=patch;
+ }}
+ return {version:1,global,pages};
+}
+function themePalette(t,page){
+ const parent=THEME_PARENT[page];
+ return {...t.global,...(parent?t.pages[parent]:null),...t.pages[page]};
+}
+const themeSaved=()=>themeClean(ST.apariencia);
+let themeReady=false,themeDraft=null,themeTarget='global',themePreview='inicio',themeNotice='',themeWide=false;
+const themeGetDraft=()=>themeDraft||(themeDraft=themeSaved());
+const themeIsDirty=()=>!!themeDraft&&JSON.stringify(themeDraft)!==JSON.stringify(themeSaved());
+function themeVars(el,p){
+ if(!el)return;for(const [k] of themeFields)el.style.setProperty('--'+k,p[k]);
+ // El fondo de las ilustraciones provisionales acompaña la paleta; las fotografías nunca se recolorean.
+ if(p.rose!==THEME_DEFAULT.rose)el.style.setProperty('--placeholder',p.rose);else el.style.removeProperty('--placeholder');
+}
+function themeApply(){
+ // El ingreso y la administración conservan una combinación fija y legible, incluso si una prueba de colores sale mal.
+ const p=view==='admin'?THEME_DEFAULT:themePalette(themeSaved(),view);
+ themeVars(document.documentElement,p);
+}
+const themeName=k=>(THEME_PAGES.find(([x])=>x===k)||[k,k])[1];
+function themeChoose(k){if(busy)return;themeTarget=k;if(k!=='global')themePreview=k;themeNotice='';msg=null;render()}
+function themeInherit(use){
+ if(busy||themeTarget==='global')return;const t=themeGetDraft(),k=themeTarget;
+ if(use)delete t.pages[k];else t.pages[k]=Object.fromEntries(THEME_PAGE_FIELDS.map(([f])=>[f,themePalette(t,k)[f]]));
+ themeNotice='';render();
+}
+function themeRestore(all){
+ if(busy)return;
+ const t=themeGetDraft();
+ if(all){if(!confirm('¿Restaurar los colores originales de todas las páginas? Se aplicarán al guardar.'))return;themeDraft=themeClean(null)}
+ else if(themeTarget==='global')t.global={...THEME_DEFAULT};else delete t.pages[themeTarget];
+ themeNotice='';msg=null;render()
+}
+function themeCancel(){if(busy)return;themeDraft=null;themeNotice='Cambios descartados.';msg=null;render()}
+function themeInput(k,el,fromPicker){
+ if(busy)return;
+ const t=themeGetDraft(),c=themeColor(el.value),hex=$('#theme-hex-'+k),picker=$('#theme-color-'+k);
+ if(!fromPicker)el.setCustomValidity(c?'':'Ingresá un color hexadecimal de 6 dígitos, por ejemplo #f3d4e5.');
+ if(!c)return;
+ if(fromPicker&&hex){hex.value=c;hex.setCustomValidity('')}else if(picker)picker.value=c;
+ const dest=themeTarget==='global'?t.global:t.pages[themeTarget];if(!dest)return;
+ dest[k]=c;themeNotice='';themePreviewColors();
+}
+function themeContrast(a,b){
+ const lum=x=>{const rgb=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};
+ const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+}
+function themeWarnings(p){
+ const pairs=[['ink','bg','Texto principal sobre el fondo'],['ink','sur','Texto en tarjetas y formularios'],['ink','rose','Texto en secciones alternas y avisos'],
+ ['mut','bg','Texto secundario sobre el fondo'],['mut','sur','Texto secundario en tarjetas'],['gold','bg','Precios y acentos sobre el fondo'],
+ ['gold','sur','Precios y acentos en tarjetas'],['button-text','button','Texto del botón principal'],['header-text','header-bg','Texto del menú'],
+ ['header-text','header-active','Menú seleccionado'],['footer-text','footer-bg','Texto del pie'],['footer-muted','footer-bg','Texto secundario del pie'],['wa-text','wa-bg','Botón de WhatsApp']];
+ return pairs.filter(([a,b])=>themeContrast(p[a],p[b])<4.5).map(([, ,l])=>l);
+}
+function themePreviewColors(){
+ const t=themeGetDraft(),p=themePalette(t,themePreview),frame=$('#theme-frame');
+ try{if(frame&&frame.contentDocument)themeVars(frame.contentDocument.documentElement,p)}catch(e){}
+ const warn=$('#theme-warn'),list=themeWarnings(p);if(warn){warn.hidden=!list.length;warn.textContent=list.length?'Revisá el contraste de: '+list.join('; ')+'. Algunas personas podrían tener dificultad para leerlo.':''}
+ const state=$('#theme-state');if(state)state.textContent=themeIsDirty()?'Hay cambios sin guardar.':(themeNotice||'No hay cambios sin guardar.');
+}
+// Se reproduce el contenido real sin ejecutar acciones, ni alterar carrito, filtros o pedidos.
+function themePreviewBody(page){
+ const snapshot={cur,curG,gi,F,cart,co,cof,odone,pre,cts,ctd,msg};
+ try{
+  msg=null;gi=0;F={q:'',cat:'',sort:'',sty:''};pre='';cts='form';ctd=null;
+  if(page==='detalle'){cur=P[0]&&P[0].id;if(!cur)return '<div class="w sec"><h2>Detalle de producto</h2><p class="mut">Cargá un producto para ver su detalle.</p><button class="btn">Agregar al carrito</button></div>'}
+  if(page==='trabajo'){const g=gpub()[0];if(!g)return '<div class="w sec"><h2>Detalle de trabajo</h2><p class="mut">Publicá un trabajo para ver su detalle.</p><button class="btn alt">Quiero algo similar</button></div>';curG=g.id}
+  if(page==='carrito'){co='cart';cof=null;odone=null;const p=P.find(x=>x.st2==='Disponible'&&x.st>0);cart=p?{[p.id]:1}:{}}
+  return V[page]();
+ }finally{({cur,curG,gi,F,cart,co,cof,odone,pre,cts,ctd,msg}=snapshot)}
+}
+function themePreviewDoc(){
+ const page=themePreview,p=themePalette(themeGetDraft(),page),links=[['tienda','Tienda'],['galeria','Galería'],['encargo','Encargos'],['sobre','Sobre Mariel'],...(CFG.contactEnabled?[['contacto','Contacto']]:[]),['admin','Admin']];
+ const vars=themeFields.map(([k])=>'--'+k+':'+p[k]).join(';');
+ const html='<header inert><div class="w"><button class="logo">By Me Mariel</button><nav>'+links.map(([k,l])=>'<button class="'+(page===k||(page==='detalle'&&k==='tienda')||(page==='trabajo'&&k==='galeria')?'on':'')+'">'+l+'</button>').join('')+'</nav><button class="cartb">Carrito</button></div></header><main inert>'+themePreviewBody(page)+'</main>'+(WAn()?'<span inert class="wa">WhatsApp</span>':'')+'<footer inert><div class="w"><h3>By Me Mariel</h3><p class="mut">Piezas únicas, historias pintadas a mano.</p><p>'+ctH()+'</p></div></footer>';
+ // iframe sin scripts ni formularios: los botones y enlaces de la muestra no realizan operaciones.
+ return '<!doctype html><html lang="es" style="'+vars+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+document.querySelector('style').textContent+'\n</style><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></head><body>'+html+'</body></html>';
+}
+function themeOpenPreview(){const f=$('#theme-frame');if(!f)return;f.onload=themePreviewColors;f.srcdoc=themePreviewDoc();themePreviewColors()}
+function themeSelectPreview(k){themePreview=k;themeOpenPreview()}
+function themeToggleWide(){themeWide=!themeWide;const g=$('#theme-layout'),b=$('#theme-wide');if(g)g.classList.toggle('wide',themeWide);if(b)b.textContent=themeWide?'Volver a vista lateral':'Ampliar vista';if(themeWide)$('#theme-preview-panel')?.scrollIntoView({block:'start',behavior:'smooth'})}
+function themeAdmin(){
+ if(!themeReady)return '<div class="note">No se pudo leer la configuración de apariencia. Volvé a cargar la configuración antes de editarla.</div><button class="btn" onclick="load()">Reintentar</button>';
+ const t=themeGetDraft(),isGlobal=themeTarget==='global',own=isGlobal||!!t.pages[themeTarget],p=isGlobal?t.global:themePalette(t,themeTarget);
+ const fields=arr=>'<div class="theme-colors">'+arr.map(([k,l])=>'<div class="theme-color"><label for="theme-hex-'+k+'">'+l+'</label><div class="theme-color-row"><input type="color" aria-label="Elegir '+l+'" id="theme-color-'+k+'" value="'+p[k]+'" oninput="themeInput(\''+k+'\',this,true)" '+(!own||busy?'disabled':'')+'><input type="text" aria-label="Código hexadecimal: '+l+'" id="theme-hex-'+k+'" value="'+p[k]+'" maxlength="7" pattern="#[0-9a-fA-F]{6}" required oninput="themeInput(\''+k+'\',this,false)" '+(!own||busy?'disabled':'')+'></div></div>').join('')+'</div>';
+ return `<div class="theme-editor"><h3>Colores del sitio</h3><p class="mut">Elegí una paleta general o personalizá una página. Los cambios se ven en la muestra y solo se publican al guardar.</p>
+ <div class="theme-toolbar"><div><label for="theme-target">¿Qué querés modificar?</label><select id="theme-target" onchange="themeChoose(this.value)" ${busy?'disabled':''}><option value="global" ${isGlobal?'selected':''}>Colores generales y elementos comunes</option>${THEME_PAGES.map(([k,l])=>`<option value="${k}" ${themeTarget===k?'selected':''}>${l}${t.pages[k]?' · personalizada':''}</option>`).join('')}</select></div>
+ ${isGlobal?'':`<label class="theme-inherit"><input type="checkbox" ${own?'':'checked'} onchange="themeInherit(this.checked)" ${busy?'disabled':''}> Usar colores de ${THEME_PARENT[themeTarget]?themeName(THEME_PARENT[themeTarget]):'la paleta general'}</label>`}</div>
+ <div id="theme-layout" class="theme-layout${themeWide?' wide':''}"><div class="theme-controls"><form id="theme-form" onsubmit="themeSave(event)">
+ <h3>Paleta ${isGlobal?'general':esc(themeName(themeTarget))}</h3>${fields(THEME_PAGE_FIELDS)}
+ ${isGlobal?`<h3 style="margin-top:24px">Menú, pie y WhatsApp</h3><p class="mut">Estos colores se comparten en todas las páginas públicas.</p>${fields(THEME_COMMON_FIELDS)}`:'<p class="mut">El menú, el pie y WhatsApp conservan los colores generales.</p>'}
+ <div class="theme-actions"><button class="btn" ${busy?'disabled':''}>${busy?'Guardando…':'Guardar colores'}</button><button class="btn alt" type="button" onclick="themeCancel()" ${busy?'disabled':''}>Cancelar cambios</button><button class="chip" type="button" onclick="themeRestore(false)" ${busy?'disabled':''}>${isGlobal?'Restaurar paleta general original':'Volver a colores heredados'}</button>${isGlobal?'<button type="button" class="chip" onclick="themeRestore(true)">Restaurar todo</button>':''}</div>
+ </form><p id="theme-state" role="status" class="mut">${themeIsDirty()?'Hay cambios sin guardar.':esc(themeNotice||'No hay cambios sin guardar.')}</p></div>
+ <div id="theme-preview-panel" class="theme-preview-panel"><div class="theme-preview-head"><h3>Vista previa</h3><div><label for="theme-preview-page">Página a visualizar</label><select id="theme-preview-page" onchange="themeSelectPreview(this.value)" ${!isGlobal||busy?'disabled':''}>${THEME_PAGES.map(([k,l])=>`<option value="${k}" ${themePreview===k?'selected':''}>${l}</option>`).join('')}</select></div><button type="button" id="theme-wide" class="chip" onclick="themeToggleWide()">${themeWide?'Volver a vista lateral':'Ampliar vista'}</button></div>
+ <p class="note" id="theme-warn" hidden></p>
+ <iframe title="Vista previa del sitio sin publicar" id="theme-frame" sandbox="allow-same-origin" style="width:100%;height:680px;border:1px solid var(--line);border-radius:14px;background:white"></iframe>
+ <p class="mut">La muestra no permite hacer compras ni enviar formularios. Si la página ya tiene una paleta personalizada, se respeta al previsualizar los colores generales.</p></div></div></div>`;
+}
+async function themeSave(ev){
+ ev.preventDefault();if(busy||!isAdm||!sess||!themeReady)return;
+ const next=themeClean(themeGetDraft());if(!themeIsDirty()){themeNotice='No hay cambios para guardar.';return themePreviewColors()}
+ busy=true;themeNotice='';msg=null;render();
+ try{
+  const r=await sb.from('store_settings').upsert({key:'apariencia',value:next},{onConflict:'key'}).select('key,value').single();
+  if(r.error)throw r.error;if(!r.data||r.data.key!=='apariencia')throw new Error('No se confirmó la escritura.');
+  ST.apariencia=r.data.value;themeDraft=null;themeNotice='Colores guardados. Ya están disponibles en el sitio público.';
+ }catch(e){themeNotice='No se pudieron guardar los colores. No se descartó tu borrador.';msg={e:1,m:e&&e.code==='23514'?'Falta habilitar la configuración de apariencia en Supabase. Ejecutá el archivo SQL de esta actualización.':'No se pudo guardar la apariencia. Revisá la conexión o los permisos y volvé a intentar.'}}
+ finally{busy=false;render()}
+}
+
+function render(){themeApply();const w=sb&&!loaded&&['inicio','tienda','galeria','detalle','sobre','trabajo'].includes(view);$('#app').innerHTML=(loadErr?`<div class="w"><div class="note">${loadErr}</div></div>`:'')+(w?'<div class="w sec"><p class="mut">Cargando…</p></div>':V[view]());nav();if(view==='contacto'&&CFG.contactEnabled&&CFG.turnstileSiteKey&&cts!=='sent')tsInit();if(view==='carrito'&&co==='review'&&ordersOn()&&CFG.turnstileSiteKey)tsInit();if(view==='admin'&&isAdm&&adm==='Apariencia')themeOpenPreview()}
 render();init();
 </script></body></html>
